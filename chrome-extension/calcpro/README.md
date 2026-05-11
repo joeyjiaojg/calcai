@@ -1,154 +1,126 @@
 # CalcAI Pro - Multi-Calculator Simulator with AI
 
-> 模拟多款流行实物计算器 + AI 数学求解器 + 反编译保护
+> 模拟多款流行计算器 + AI 数学求解器 + 财务/单位/日期计算 + GitHub Issues 反馈
 
-## 功能特点
+## 功能概览
 
-### 多款计算器模拟
+### 🖩 多款计算器模拟
 | 型号 | 品牌 | 类型 | 特色 |
 |------|------|------|------|
 | **iOS Calculator** | Apple | 标准 | iOS 原生风格 |
-| **Braun ET66** | Braun | 标准 | 经典绿色显示屏 |
+| **Braun ET66** | Braun | 标准 | 经典绿色显示屏 + 内存 |
 | **Casio fx-991EX** | Casio | 科学 | 高级科学计算 |
-| **HP 35s** | HP | RPN | 经典逆波兰 notation |
+| **HP 35s** | HP | RPN | 逆波兰 notation |
 
-### AI 数学求解器
-- **免费试用** - 每天 3 次
-- **方程求解** - 线性方程、二次方程
-- **逐步讲解** - 每个步骤详细说明
-- **升级提示** - 免费次数用完后
+### 🤖 AI 数学求解器
+- **免费 AI 服务（3选1）：**
+  - **OpenCode AI (minimax-m2.5-free)** - 免费，无需 API Key
+  - **Groq (llama-3.1-70b)** - 免费，需 Groq API Key
+  - **本地模型** - 自定义部署
+- **每天 3 次免费试用**
+- **方程求解** - 线性、二次方程
+- **逐步讲解** - AI 详细解释
 
-### 测试用例
-内置 30+ 测试用例覆盖：
-- 基础运算（加减乘除）
-- 百分比计算
-- 科学函数（sin, cos, tan, log, sqrt）
-- 内存操作
-- 方程求解
-- RPN 堆栈操作
+### 💰 财务计算器
+- **贷款计算** - 月供、总利息、总还款
+- **复利计算** - 本金增长、利息收益
+
+### 📐 单位转换
+- **长度** - 米、千米、英尺
+- **重量** - 公斤、磅
+- **温度** - 摄氏、华氏
+- **进制转换** - 二进制、十六进制、八进制
+
+### 📅 日期计算器
+- **日期间隔** - 计算两个日期之间的天数、小时、分钟
+
+### 🐛 GitHub Issues 反馈
+- 一键提交 Issue 到 https://github.com/joeyjiaojg/calcai
+- 自动填充计算器型号和版本信息
+
+### ✅ 测试用例
+- 30+ 内置测试用例
+- 覆盖所有计算器功能
+
+## AI 服务配置
+
+### OpenCode AI（推荐）
+```json
+无需配置，默认使用 minimax-m2.5-free 模型
+```
+
+### Groq（免费 API Key）
+1. 访问 https://console.groq.com/ 注册
+2. 获取 API Key
+3. 在扩展设置中填入
+
+### 本地模型
+```json
+支持 LocalAI / Ollama 等本地部署
+```
 
 ## 变现计划
 
-### Freemium 模型
 | 版本 | 价格 | 功能 |
 |------|------|------|
-| 免费版 | $0 | 3次AI/天 + 基础计算器 |
-| Pro 月订阅 | $2.99/月 | 无限 AI + 全部计算器 |
+| 免费版 | $0 | 基础计算器 + 3次AI/天 + 财务/单位/日期 |
+| Pro 月订阅 | $2.99/月 | 无限 AI + 全部计算器 + 主题 |
 | Pro 年订阅 | $19.99/年 | 无限 AI + 高级功能 |
-
-## 反编译保护
-
-### 保护措施
-- **JavaScript 混淆** - javascript-obfuscator
-- **控制流扁平化** - 打断代码线性流程
-- **字符串加密** - Base64 编码字符串数组
-- **死代码注入** - 添加无用代码混淆分析
-- **代码压缩** - Terser minify
-
-### 构建命令
-```bash
-# 安装依赖
-npm install
-
-# 构建生产版本
-npm run build
-# 或
-bash build.sh
-```
-
-输出目录：`dist/`（已混淆保护的代码）
-
-### 重要说明
-> ⚠️ Chrome Web Store 政策要求代码可读性，不得完全混淆。生产版本将使用 minify + 适度混淆。
-
-## 计算器型号详情
-
-### iOS Calculator
-- 仿 iOS 16+ 深色主题
-- 基础 + 科学计算模式
-- 计算历史
-
-### Braun ET66
-- 经典 1987 设计
-- 米色背景 + 绿色 LCD
-- 内存功能 (M+, M-, RM, CM)
-- 百分比和平方根
-
-### Casio fx-991EX
-- 深蓝色科技风格
-- 科学计算（三角、指数、对数）
-- 方程求解模式
-- 统计计算
-
-### HP 35s
-- 复古深绿色 LCD
-- **RPN (Reverse Polish Notation)**
-- 堆栈操作 (Enter, Swap)
-- 科学计算功能
-
-## 测试用例列表
-
-### basic
-- `1 + 2 = 3`
-- `10 - 3 = 7`
-- `5 × 6 = 30`
-- `20 ÷ 4 = 5`
-
-### percent
-- `100 % 20 = 20`
-- `50 % 200 = 100`
-
-### scientific
-- `sin(30) ≈ 0.5`
-- `cos(60) ≈ 0.5`
-- `3^2 = 9`
-- `√144 = 12`
-- `ln(1) = 0`
-
-### memory
-- `100 M+ 50 M+ RM = 150`
-- `200 M+ 100 M- RM = 100`
-
-### braun
-- `75 % 200 = 150`
-- `√256 = 16`
-
-### rpn
-- `3 Enter 5 + = 8`
-- `10 Enter 20 Enter 5 - × = 300`
-
-## 开发进度
-
-- [x] 多计算器模拟（4款）
-- [x] AI 数学求解器
-- [x] 测试用例（30+）
-- [x] 混淆构建脚本
-- [ ] 更多计算器型号
-- [ ] 真实 AI API
-- [ ] Chrome Web Store 上架
 
 ## 文件结构
 
 ```
 calcpro/
-├── manifest.json      # Manifest V3
-├── popup.html        # UI 界面
-├── calculator.js    # 计算逻辑 + AI + 测试
-├── icon.png         # 插件图标
-├── build.sh         # 混淆构建脚本
-├── package.json     # NPM 配置
-└── README.md        # 本文档
+├── manifest.json      # Manifest V3 + host_permissions
+├── popup.html         # UI + 6个标签页
+├── calculator.js      # 计算逻辑 + AI + 财务/单位/日期
+├── icon.png           # 图标
+├── build.sh          # 混淆构建脚本
+├── package.json      # NPM 配置
+└── README.md
 ```
 
-## 安装测试
+## 标签页功能
+
+1. **Calc** - 主计算器（切换计算器型号）
+2. **Finance** - 贷款/复利计算
+3. **Unit** - 单位转换/进制转换
+4. **Date** - 日期计算
+5. **AI Solver** - AI 数学求解
+6. **Tests** - 运行测试用例
+
+## 安装与测试
 
 ```bash
-# 开发模式（直接加载源码）
+# 开发模式
 1. chrome://extensions/
-2. 开启开发者模式
-3. 加载 calcpro 文件夹
+2. 加载 calcpro 文件夹
 
-# 生产模式（混淆后）
-1. npm run build
-2. 加载 dist 文件夹
+# 生产模式
+npm run build
 ```
+
+## 开发进度
+
+- [x] 多计算器模拟（4款）
+- [x] AI 集成（OpenCode/Groq）
+- [x] 财务计算器
+- [x] 单位转换
+- [x] 日期计算器
+- [x] GitHub Issues 反馈
+- [x] 测试用例
+- [ ] Chrome Web Store 上架
+
+## API 端点
+
+| 服务 | 端点 | 模型 | 费用 |
+|------|------|------|------|
+| OpenCode | `https://opencode.ai/zen/v1/chat/completions` | minimax-m2.5-free | 免费 |
+| Groq | `https://api.groq.com/openai/v1/chat/completions` | llama-3.1-70b | 免费 tier |
+
+## 技术栈
+
+- **前端:** 原生 HTML/CSS/JavaScript
+- **AI:** OpenAI-compatible API
+- **存储:** localStorage
+- **保护:** javascript-obfuscator + Terser

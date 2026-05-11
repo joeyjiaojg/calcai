@@ -1,9 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "CalcAI Pro - Smart Calculator with AI",
-  "version": "1.0.0",
-  "description": "iOS-style calculator with AI math solver. Free trial included!",
-  "permissions": ["activeTab"],
+  "name": "CalcAI Pro - Multi-Calculator with AI",
+  "version": "1.1.0",
+  "description": "Simulate iOS, Braun, Casio, HP calculators with AI math solver, financial calculations, unit conversion, and GitHub feedback",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://opencode.ai/*",
+    "https://api.groq.com/*"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": "icon.png"

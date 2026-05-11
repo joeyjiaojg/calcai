@@ -34,29 +34,27 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
     }
 
-    .model-select {
+    .model-select, .ai-provider-select {
       background: var(--btn-dark);
       color: var(--calc-text);
       border: none;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
       cursor: pointer;
+      flex: 1;
     }
 
     .ai-credits {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      padding: 6px 12px;
-      border-radius: 16px;
-      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
       color: #ffffff;
-    }
-
-    .ai-credits.used {
-      background: var(--btn-dark);
-      color: #8e8e93;
+      white-space: nowrap;
     }
 
     .model-name {
@@ -66,128 +64,68 @@
       margin-bottom: 8px;
     }
 
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 11px;
+      cursor: pointer;
+      background: var(--btn-dark);
+      color: #8e8e93;
+    }
+
+    .tab-btn.active {
+      background: var(--btn-orange);
+      color: #ffffff;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.show {
+      display: block;
+    }
+
     .display {
       background: var(--display-bg);
       padding: 16px;
       text-align: right;
       border-radius: 16px;
       margin-bottom: 12px;
-      min-height: 80px;
+      min-height: 70px;
     }
 
     .display-expression {
       font-size: 14px;
       color: #8e8e93;
-      min-height: 20px;
+      min-height: 18px;
     }
 
     .display-result {
-      font-size: 48px;
+      font-size: 44px;
       font-weight: 300;
       color: var(--calc-text);
-    }
-
-    .mode-toggle {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 12px;
-      gap: 8px;
-    }
-
-    .mode-btn {
-      padding: 6px 14px;
-      border-radius: 16px;
-      border: none;
-      font-size: 13px;
-      cursor: pointer;
-      background: var(--btn-dark);
-      color: #8e8e93;
-    }
-
-    .mode-btn.active {
-      background: var(--btn-orange);
-      color: #ffffff;
-    }
-
-    .history-btn, .test-btn {
-      padding: 6px 14px;
-      border-radius: 16px;
-      border: none;
-      font-size: 13px;
-      cursor: pointer;
-      background: var(--btn-dark);
-      color: #8e8e93;
-    }
-
-    .history-btn.active, .test-btn.active {
-      background: var(--btn-orange);
-      color: #ffffff;
-    }
-
-    .history-panel, .test-panel {
-      display: none;
-      background: #2c2c2e;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      max-height: 150px;
-      overflow-y: auto;
-    }
-
-    .history-panel.show, .test-panel.show {
-      display: block;
-    }
-
-    .history-item {
-      padding: 6px 0;
-      border-bottom: 1px solid var(--btn-dark);
-      font-size: 13px;
-    }
-
-    .history-item .expression { color: #636366; }
-    .history-item .result { color: var(--calc-text); font-size: 16px; }
-
-    .test-item {
-      padding: 6px 8px;
-      margin: 4px 0;
-      border-radius: 6px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .test-item.pass { background: rgba(52, 199, 89, 0.2); color: #34c759; }
-    .test-item.fail { background: rgba(255, 69, 58, 0.2); color: #ff453a; }
-
-    .test-summary {
-      text-align: center;
-      font-weight: bold;
-      margin-top: 8px;
-      color: var(--calc-text);
-    }
-
-    .scientific-buttons {
-      display: none;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .scientific-buttons.show {
-      display: grid;
     }
 
     .buttons {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn {
-      height: 56px;
-      border-radius: 28px;
+      height: 50px;
+      border-radius: 25px;
       border: none;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 400;
       cursor: pointer;
       background: var(--btn-gray);
@@ -212,11 +150,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .ai-title {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--calc-text);
       display: flex;
       align-items: center;
@@ -225,24 +163,24 @@
 
     .ai-badge {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      padding: 2px 8px;
-      border-radius: 8px;
-      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 9px;
     }
 
     .ai-input-wrapper {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .ai-input {
       flex: 1;
       background: #2c2c2e;
       border: 1px solid var(--btn-dark);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 10px;
+      padding: 8px 12px;
       color: var(--calc-text);
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -252,10 +190,10 @@
     .ai-btn {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
       border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
+      border-radius: 10px;
+      padding: 8px 12px;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -265,8 +203,8 @@
       display: none;
       text-align: center;
       color: #8e8e93;
-      font-size: 13px;
-      margin-top: 8px;
+      font-size: 12px;
+      margin-top: 6px;
     }
 
     .ai-loading.show { display: block; }
@@ -280,151 +218,398 @@
 
     .ai-response {
       background: #2c2c2e;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
       display: none;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--calc-text);
     }
 
     .ai-response.show { display: block; }
-    .ai-response-text {
-      font-size: 13px;
+
+    .feedback-btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      background: var(--btn-dark);
+      border: none;
+      border-radius: 10px;
+      color: #8e8e93;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .feedback-btn:hover {
+      background: var(--btn-gray);
       color: var(--calc-text);
-      line-height: 1.5;
-      white-space: pre-wrap;
     }
 
-    .upgrade-banner {
-      display: none;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
+    /* Extended features */
+    .calc-section { margin-bottom: 12px; }
+
+    .section-title {
+      font-size: 12px;
+      color: #8e8e93;
+      margin-bottom: 8px;
     }
 
-    .upgrade-banner.show { display: block; }
-    .upgrade-text { font-size: 13px; color: #ffffff; margin-bottom: 8px; }
+    .input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
 
-    .upgrade-btn {
-      background: #ffffff;
+    .input-field {
+      flex: 1;
+      background: #2c2c2e;
+      border: 1px solid var(--btn-dark);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--calc-text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-field:focus { border-color: var(--btn-orange); }
+    .input-field::placeholder { color: #636366; }
+
+    .result-box {
+      background: #2c2c2e;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .result-label {
+      font-size: 11px;
+      color: #636366;
+    }
+
+    .result-value {
+      font-size: 16px;
+      color: var(--calc-orange, #ff9f0a);
+      font-weight: 500;
+    }
+
+    .calc-btn {
+      background: var(--btn-orange);
       border: none;
       border-radius: 8px;
       padding: 8px 16px;
-      color: #764ba2;
-      font-size: 13px;
-      font-weight: 600;
+      color: #ffffff;
+      font-size: 12px;
       cursor: pointer;
-      width: 100%;
     }
 
-    .ai-footer {
-      margin-top: 10px;
-      font-size: 11px;
-      color: #636366;
-      text-align: center;
+    .calc-btn:hover { opacity: 0.9; }
+
+    .unit-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
     }
+
+    .unit-select {
+      flex: 1;
+      background: #2c2c2e;
+      border: 1px solid var(--btn-dark);
+      border-radius: 8px;
+      padding: 8px;
+      color: var(--calc-text);
+      font-size: 12px;
+    }
+
+    .unit-arrow {
+      color: #636366;
+      font-size: 14px;
+    }
+
+    .test-results {
+      background: #2c2c2e;
+      border-radius: 8px;
+      padding: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 11px;
+    }
+
+    .test-item {
+      padding: 4px 0;
+      border-bottom: 1px solid var(--btn-dark);
+    }
+
+    .test-item:last-child { border-bottom: none; }
+    .test-item.pass { color: #34c759; }
+    .test-item.fail { color: #ff453a; }
+    .test-summary { font-weight: bold; margin-top: 8px; text-align: center; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
       <select class="model-select" id="modelSelector">
-        <option value="ios">iOS Calculator</option>
+        <option value="ios">iOS</option>
         <option value="braun">Braun ET66</option>
         <option value="casio">Casio fx-991EX</option>
         <option value="hp35s">HP 35s (RPN)</option>
       </select>
-      <span class="ai-credits" id="aiCredits">AI: 3 free uses</span>
+      <span class="ai-credits" id="aiCredits">AI: 3 free</span>
+      <select class="ai-provider-select" id="aiProviderSelector">
+        <option value="opencode">OpenCode (Free)</option>
+        <option value="groq">Groq (Free)</option>
+      </select>
     </div>
 
     <div class="model-name" id="modelName">Apple iOS Calculator (2020)</div>
 
-    <div class="mode-toggle">
-      <button class="mode-btn" id="basicMode">Basic</button>
-      <button class="mode-btn active" id="scientificMode">Scientific</button>
-      <button class="history-btn" id="historyToggle">History</button>
-      <button class="test-btn" id="runTests">Tests</button>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="calculator">Calc</button>
+      <button class="tab-btn" data-tab="financial">Finance</button>
+      <button class="tab-btn" data-tab="unit">Unit</button>
+      <button class="tab-btn" data-tab="date">Date</button>
+      <button class="tab-btn" data-tab="ai">AI Solver</button>
+      <button class="tab-btn" data-tab="test">Tests</button>
     </div>
 
-    <div class="history-panel" id="historyPanel">
-      <div id="historyList"></div>
-    </div>
-
-    <div class="test-panel" id="testResults"></div>
-
-    <div class="scientific-buttons" id="scientificButtons">
-      <button class="btn dark" data-action="sci" data-value="sin">sin</button>
-      <button class="btn dark" data-action="sci" data-value="cos">cos</button>
-      <button class="btn dark" data-action="sci" data-value="tan">tan</button>
-      <button class="btn dark" data-action="digit" data-value="π">π</button>
-      <button class="btn dark" data-action="sci" data-value="ln">ln</button>
-      <button class="btn dark" data-action="sci" data-value="log">log</button>
-      <button class="btn dark" data-action="sci" data-value="sqrt">√</button>
-      <button class="btn dark" data-action="sci" data-value="sq">x²</button>
-      <button class="btn dark" data-action="digit" data-value="(">(</button>
-      <button class="btn dark" data-action="digit" data-value=")">)</button>
-      <button class="btn dark" data-action="digit" data-value="e">e</button>
-      <button class="btn dark" data-action="sci" data-value="pow">xʸ</button>
-    </div>
-
-    <div class="display">
-      <div class="display-expression" id="expression"></div>
-      <div class="display-result" id="result">0</div>
-    </div>
-
-    <div class="buttons">
-      <button class="btn" data-action="clear">AC</button>
-      <button class="btn" data-action="toggle-sign">±</button>
-      <button class="btn" data-action="percent">%</button>
-      <button class="btn orange" data-action="operator" data-value="÷">÷</button>
-
-      <button class="btn dark" data-action="digit" data-value="7">7</button>
-      <button class="btn dark" data-action="digit" data-value="8">8</button>
-      <button class="btn dark" data-action="digit" data-value="9">9</button>
-      <button class="btn orange" data-action="operator" data-value="×">×</button>
-
-      <button class="btn dark" data-action="digit" data-value="4">4</button>
-      <button class="btn dark" data-action="digit" data-value="5">5</button>
-      <button class="btn dark" data-action="digit" data-value="6">6</button>
-      <button class="btn orange" data-action="operator" data-value="-">−</button>
-
-      <button class="btn dark" data-action="digit" data-value="1">1</button>
-      <button class="btn dark" data-action="digit" data-value="2">2</button>
-      <button class="btn dark" data-action="digit" data-value="3">3</button>
-      <button class="btn orange" data-action="operator" data-value="+">+</button>
-
-      <button class="btn dark wide" data-action="digit" data-value="0">0</button>
-      <button class="btn dark" data-action="decimal">.</button>
-      <button class="btn orange" data-action="equals">=</button>
-    </div>
-
-    <div class="ai-section">
-      <div class="ai-header">
-        <span class="ai-title">
-          AI Math Solver
-          <span class="ai-badge">BETA</span>
-        </span>
+    <!-- Calculator Tab -->
+    <div class="tab-content show" id="calculatorTab">
+      <div class="display">
+        <div class="display-expression" id="expression"></div>
+        <div class="display-result" id="result">0</div>
       </div>
 
-      <div class="ai-input-wrapper">
-        <input type="text" class="ai-input" id="aiInput" placeholder="Type any math problem...">
-        <button class="ai-btn" id="aiBtn">Solve</button>
-      </div>
+      <div class="buttons">
+        <button class="btn" data-action="clear">AC</button>
+        <button class="btn" data-action="toggle-sign">±</button>
+        <button class="btn" data-action="percent">%</button>
+        <button class="btn orange" data-action="operator" data-value="÷">÷</button>
 
-      <div class="ai-loading" id="aiLoading">AI is thinking</div>
-      <div class="ai-response" id="aiResponse">
-        <div class="ai-response-text" id="aiResponseText"></div>
-      </div>
+        <button class="btn dark" data-action="digit" data-value="7">7</button>
+        <button class="btn dark" data-action="digit" data-value="8">8</button>
+        <button class="btn dark" data-action="digit" data-value="9">9</button>
+        <button class="btn orange" data-action="operator" data-value="×">×</button>
 
-      <div class="upgrade-banner" id="upgradeBanner">
-        <div class="upgrade-text">You've used all free AI solves! Upgrade to Pro for unlimited.</div>
-        <button class="upgrade-btn" id="upgradeBtn">Upgrade to Pro - $2.99/month</button>
-      </div>
+        <button class="btn dark" data-action="digit" data-value="4">4</button>
+        <button class="btn dark" data-action="digit" data-value="5">5</button>
+        <button class="btn dark" data-action="digit" data-value="6">6</button>
+        <button class="btn orange" data-action="operator" data-value="-">−</button>
 
-      <div class="ai-footer">Powered by AI • 3 free solves daily</div>
+        <button class="btn dark" data-action="digit" data-value="1">1</button>
+        <button class="btn dark" data-action="digit" data-value="2">2</button>
+        <button class="btn dark" data-action="digit" data-value="3">3</button>
+        <button class="btn orange" data-action="operator" data-value="+">+</button>
+
+        <button class="btn dark wide" data-action="digit" data-value="0">0</button>
+        <button class="btn dark" data-action="decimal">.</button>
+        <button class="btn orange" data-action="equals">=</button>
+      </div>
     </div>
+
+    <!-- Financial Tab -->
+    <div class="tab-content" id="financialTab">
+      <div class="calc-section">
+        <div class="section-title">Loan Calculator</div>
+        <div class="input-group">
+          <input type="number" class="input-field" id="loanPrincipal" placeholder="Principal ($)">
+          <input type="number" class="input-field" id="loanRate" placeholder="Rate (%)">
+          <input type="number" class="input-field" id="loanYears" placeholder="Years">
+        </div>
+        <button class="calc-btn" onclick="calcLoan()">Calculate Loan</button>
+        <div class="result-box" id="loanResult"></div>
+      </div>
+
+      <div class="calc-section">
+        <div class="section-title">Compound Interest</div>
+        <div class="input-group">
+          <input type="number" class="input-field" id="ciPrincipal" placeholder="Principal ($)">
+          <input type="number" class="input-field" id="ciRate" placeholder="Rate (%)">
+          <input type="number" class="input-field" id="ciYears" placeholder="Years">
+        </div>
+        <button class="calc-btn" onclick="calcCompound()">Calculate Interest</button>
+        <div class="result-box" id="ciResult"></div>
+      </div>
+    </div>
+
+    <!-- Unit Converter Tab -->
+    <div class="tab-content" id="unitTab">
+      <div class="calc-section">
+        <div class="section-title">Length</div>
+        <div class="input-group">
+          <input type="number" class="input-field" id="unitInput" placeholder="Value">
+        </div>
+        <div class="unit-row">
+          <select class="unit-select" id="unitFrom">
+            <option value="m">Meters</option>
+            <option value="km">Kilometers</option>
+            <option value="ft">Feet</option>
+            <option value="kg">Kg</option>
+            <option value="lb">Pounds</option>
+            <option value="c">Celsius</option>
+            <option value="f">Fahrenheit</option>
+            <option value="dec">Decimal</option>
+          </select>
+          <span class="unit-arrow">→</span>
+          <select class="unit-select" id="unitTo">
+            <option value="km">Kilometers</option>
+            <option value="m">Meters</option>
+            <option value="ft">Feet</option>
+            <option value="kg">Kg</option>
+            <option value="lb">Pounds</option>
+            <option value="c">Celsius</option>
+            <option value="f">Fahrenheit</option>
+            <option value="dec">Decimal</option>
+          </select>
+        </div>
+        <button class="calc-btn" onclick="convertUnit()">Convert</button>
+        <div class="result-box" id="unitResult"></div>
+      </div>
+
+      <div class="calc-section">
+        <div class="section-title">Base Conversion</div>
+        <div class="input-group">
+          <input type="number" class="input-field" id="baseInput" placeholder="Enter decimal number">
+        </div>
+        <button class="calc-btn" onclick="convertBase()">Convert</button>
+        <div class="result-box" id="baseResult"></div>
+      </div>
+    </div>
+
+    <!-- Date Calculator Tab -->
+    <div class="tab-content" id="dateTab">
+      <div class="calc-section">
+        <div class="section-title">Date Difference</div>
+        <div class="input-group">
+          <input type="date" class="input-field" id="date1">
+          <input type="date" class="input-field" id="date2">
+        </div>
+        <button class="calc-btn" onclick="calcDateDiff()">Calculate Difference</button>
+        <div class="result-box" id="dateResult"></div>
+      </div>
+    </div>
+
+    <!-- AI Solver Tab -->
+    <div class="tab-content" id="aiTab">
+      <div class="ai-section">
+        <div class="ai-header">
+          <span class="ai-title">
+            AI Math Solver
+            <span class="ai-badge">FREE</span>
+          </span>
+        </div>
+
+        <div class="ai-input-wrapper">
+          <input type="text" class="ai-input" id="aiInput" placeholder="e.g., Solve x^2 + 5x + 6 = 0">
+          <button class="ai-btn" id="aiBtn" onclick="window.calc?.solveWithAI()">Solve</button>
+        </div>
+
+        <div class="ai-loading" id="aiLoading">AI thinking</div>
+        <div class="ai-response" id="aiResponse">
+          <div id="aiResponseText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tests Tab -->
+    <div class="tab-content" id="testTab">
+      <button class="calc-btn" id="runTests">Run All Tests</button>
+      <div class="test-results" id="testResults">
+        <div style="color:#636366;text-align:center;">Click "Run All Tests" to verify calculations</div>
+      </div>
+    </div>
+
+    <button class="feedback-btn" id="feedbackBtn">
+      🐛 Report Issue / 💡 Suggest Feature on GitHub
+    </button>
   </div>
 
   <script src="calculator.js"></script>
+  <script>
+    // Extended feature handlers
+    function calcLoan() {
+      const p = parseFloat(document.getElementById('loanPrincipal').value) || 0;
+      const r = parseFloat(document.getElementById('loanRate').value) || 0;
+      const y = parseFloat(document.getElementById('loanYears').value) || 0;
+      if (!p || !r || !y) return document.getElementById('loanResult').innerHTML = '<div class="result-label">Enter all values</div>';
+
+      const calc = window.calc;
+      const result = calc?.calculateLoan(p, r, y);
+      if (result) {
+        document.getElementById('loanResult').innerHTML = `
+          <div class="result-label">Monthly Payment</div>
+          <div class="result-value">$${result.payment.toFixed(2)}</div>
+          <div class="result-label">Total Interest</div>
+          <div class="result-value">$${result.interest.toFixed(2)}</div>
+          <div class="result-label">Total Payment</div>
+          <div class="result-value">$${result.total.toFixed(2)}</div>
+        `;
+      }
+    }
+
+    function calcCompound() {
+      const p = parseFloat(document.getElementById('ciPrincipal').value) || 0;
+      const r = parseFloat(document.getElementById('ciRate').value) || 0;
+      const y = parseFloat(document.getElementById('ciYears').value) || 0;
+      if (!p || !r || !y) return document.getElementById('ciResult').innerHTML = '<div class="result-label">Enter all values</div>';
+
+      const calc = window.calc;
+      const result = calc?.calculateCompoundInterest(p, r, y);
+      if (result) {
+        document.getElementById('ciResult').innerHTML = `
+          <div class="result-label">Final Amount</div>
+          <div class="result-value">$${result.amount.toFixed(2)}</div>
+          <div class="result-label">Interest Earned</div>
+          <div class="result-value">$${result.interest.toFixed(2)}</div>
+        `;
+      }
+    }
+
+    function convertUnit() {
+      const val = parseFloat(document.getElementById('unitInput').value) || 0;
+      const from = document.getElementById('unitFrom').value;
+      const to = document.getElementById('unitTo').value;
+      const calc = window.calc;
+      const result = calc?.convertUnit(val, from, to);
+      document.getElementById('unitResult').innerHTML = `
+        <div class="result-label">Result</div>
+        <div class="result-value">${typeof result === 'number' ? result.toFixed(6) : result}</div>
+      `;
+    }
+
+    function convertBase() {
+      const val = parseInt(document.getElementById('baseInput').value) || 0;
+      document.getElementById('baseResult').innerHTML = `
+        <div class="result-label">Binary</div>
+        <div class="result-value">${val.toString(2)}</div>
+        <div class="result-label">Octal</div>
+        <div class="result-value">${val.toString(8)}</div>
+        <div class="result-label">Hexadecimal</div>
+        <div class="result-value">${val.toString(16).toUpperCase()}</div>
+      `;
+    }
+
+    function calcDateDiff() {
+      const d1 = document.getElementById('date1').value;
+      const d2 = document.getElementById('date2').value;
+      if (!d1 || !d2) return document.getElementById('dateResult').innerHTML = '<div class="result-label">Select both dates</div>';
+
+      const calc = window.calc;
+      const result = calc?.dateDiff(d1, d2);
+      if (result) {
+        document.getElementById('dateResult').innerHTML = `
+          <div class="result-label">Days</div>
+          <div class="result-value">${result.days}</div>
+          <div class="result-label">Hours</div>
+          <div class="result-value">${result.hours}</div>
+          <div class="result-label">Minutes</div>
+          <div class="result-value">${result.minutes}</div>
+        `;
+      }
+    }
+  </script>
 </body>
 </html>
