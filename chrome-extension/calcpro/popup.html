@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalcAI Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+      background: #1c1c1e;
+      min-width: 360px;
+      overflow-x: hidden;
+    }
+
+    .calculator {
+      padding: 16px;
+      width: 360px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 14px;
+      color: #8e8e93;
+    }
+
+    .ai-credits {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      color: #ffffff;
+    }
+
+    .ai-credits.used {
+      background: #3a3a3c;
+      color: #8e8e93;
+    }
+
+    .display {
+      background: #1c1c1e;
+      padding: 16px;
+      text-align: right;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      min-height: 80px;
+    }
+
+    .display-expression {
+      font-size: 14px;
+      color: #8e8e93;
+      min-height: 20px;
+      overflow: hidden;
+    }
+
+    .display-result {
+      font-size: 48px;
+      font-weight: 300;
+      color: #ffffff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-toggle {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 6px 14px;
+      border-radius: 16px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      background: #3a3a3c;
+      color: #8e8e93;
+    }
+
+    .mode-btn.active {
+      background: #ff9f0a;
+      color: #ffffff;
+    }
+
+    .history-btn {
+      padding: 6px 14px;
+      border-radius: 16px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      background: #3a3a3c;
+      color: #8e8e93;
+    }
+
+    .history-btn.active {
+      background: #ff9f0a;
+      color: #ffffff;
+    }
+
+    .history-panel {
+      display: none;
+      background: #2c2c2e;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .history-panel.show {
+      display: block;
+    }
+
+    .history-item {
+      padding: 6px 0;
+      border-bottom: 1px solid #3a3a3c;
+      font-size: 13px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-item .expression {
+      color: #636366;
+    }
+
+    .history-item .result {
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .scientific-buttons {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .scientific-buttons.show {
+      display: grid;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .btn {
+      height: 56px;
+      border-radius: 28px;
+      border: none;
+      font-size: 24px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: opacity 0.1s;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+
+    .btn:active {
+      opacity: 0.6;
+    }
+
+    .btn-gray {
+      background: #636366;
+      color: #ffffff;
+    }
+
+    .btn-dark {
+      background: #3a3a3c;
+      color: #ffffff;
+    }
+
+    .btn-orange {
+      background: #ff9f0a;
+      color: #ffffff;
+    }
+
+    .btn-wide {
+      grid-column: span 2;
+    }
+
+    /* AI Section */
+    .ai-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #3a3a3c;
+    }
+
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .ai-title {
+      font-size: 14px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-badge {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 10px;
+      color: #ffffff;
+    }
+
+    .ai-input-wrapper {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input {
+      flex: 1;
+      background: #2c2c2e;
+      border: 1px solid #3a3a3c;
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .ai-input:focus {
+      border-color: #667eea;
+    }
+
+    .ai-input::placeholder {
+      color: #636366;
+    }
+
+    .ai-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      color: #ffffff;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ai-btn:hover {
+      opacity: 0.9;
+    }
+
+    .ai-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .ai-response {
+      background: #2c2c2e;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .ai-response.show {
+      display: block;
+    }
+
+    .ai-response-text {
+      font-size: 13px;
+      color: #ffffff;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .ai-loading {
+      display: none;
+      text-align: center;
+      color: #8e8e93;
+      font-size: 13px;
+    }
+
+    .ai-loading.show {
+      display: block;
+    }
+
+    .ai-loading::after {
+      content: '';
+      animation: dots 1.5s infinite;
+    }
+
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60%, 100% { content: '...'; }
+    }
+
+    .ai-footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #636366;
+      text-align: center;
+    }
+
+    .upgrade-banner {
+      display: none;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .upgrade-banner.show {
+      display: block;
+    }
+
+    .upgrade-text {
+      font-size: 13px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .upgrade-btn {
+      background: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      color: #764ba2;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .upgrade-btn:hover {
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="header">
+      <span class="title">CalcAI Pro</span>
+      <span class="ai-credits" id="aiCredits">AI: 3 free uses</span>
+    </div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn" id="basicMode">Basic</button>
+      <button class="mode-btn active" id="scientificMode">Scientific</button>
+      <button class="history-btn" id="historyToggle">History</button>
+    </div>
+
+    <div class="history-panel" id="historyPanel">
+      <div id="historyList"></div>
+    </div>
+
+    <div class="scientific-buttons" id="scientificButtons">
+      <button class="btn btn-dark" data-action="sci" data-value="sin">sin</button>
+      <button class="btn btn-dark" data-action="sci" data-value="cos">cos</button>
+      <button class="btn btn-dark" data-action="sci" data-value="tan">tan</button>
+      <button class="btn btn-dark" data-action="digit" data-value="π">π</button>
+      <button class="btn btn-dark" data-action="sci" data-value="ln">ln</button>
+      <button class="btn btn-dark" data-action="sci" data-value="log">log</button>
+      <button class="btn btn-dark" data-action="sci" data-value="sqrt">√</button>
+      <button class="btn btn-dark" data-action="sci" data-value="sq">x²</button>
+      <button class="btn btn-dark" data-action="digit" data-value="(">(</button>
+      <button class="btn btn-dark" data-action="digit" data-value=")">)</button>
+      <button class="btn btn-dark" data-action="digit" data-value="e">e</button>
+      <button class="btn btn-dark" data-action="sci" data-value="pow">xʸ</button>
+    </div>
+
+    <div class="display">
+      <div class="display-expression" id="expression"></div>
+      <div class="display-result" id="result">0</div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-gray" data-action="clear">AC</button>
+      <button class="btn btn-gray" data-action="toggle-sign">±</button>
+      <button class="btn btn-gray" data-action="percent">%</button>
+      <button class="btn btn-orange" data-action="operator" data-value="÷">÷</button>
+
+      <button class="btn btn-dark" data-action="digit" data-value="7">7</button>
+      <button class="btn btn-dark" data-action="digit" data-value="8">8</button>
+      <button class="btn btn-dark" data-action="digit" data-value="9">9</button>
+      <button class="btn btn-orange" data-action="operator" data-value="×">×</button>
+
+      <button class="btn btn-dark" data-action="digit" data-value="4">4</button>
+      <button class="btn btn-dark" data-action="digit" data-value="5">5</button>
+      <button class="btn btn-dark" data-action="digit" data-value="6">6</button>
+      <button class="btn btn-orange" data-action="operator" data-value="-">−</button>
+
+      <button class="btn btn-dark" data-action="digit" data-value="1">1</button>
+      <button class="btn btn-dark" data-action="digit" data-value="2">2</button>
+      <button class="btn btn-dark" data-action="digit" data-value="3">3</button>
+      <button class="btn btn-orange" data-action="operator" data-value="+">+</button>
+
+      <button class="btn btn-dark btn-wide" data-action="digit" data-value="0">0</button>
+      <button class="btn btn-dark" data-action="decimal">.</button>
+      <button class="btn btn-orange" data-action="equals">=</button>
+    </div>
+
+    <div class="ai-section">
+      <div class="ai-header">
+        <span class="ai-title">
+          AI Math Solver
+          <span class="ai-badge">BETA</span>
+        </span>
+      </div>
+
+      <div class="ai-input-wrapper">
+        <input type="text" class="ai-input" id="aiInput" placeholder="Type any math problem...">
+        <button class="ai-btn" id="aiBtn">Solve</button>
+      </div>
+
+      <div class="ai-loading" id="aiLoading">AI is thinking</div>
+      <div class="ai-response" id="aiResponse">
+        <div class="ai-response-text" id="aiResponseText"></div>
+      </div>
+
+      <div class="upgrade-banner" id="upgradeBanner">
+        <div class="upgrade-text">You've used all free AI solves! Upgrade to Pro for unlimited access.</div>
+        <button class="upgrade-btn" id="upgradeBtn">Upgrade to Pro - $2.99/month</button>
+      </div>
+
+      <div class="ai-footer">
+        Powered by AI • 3 free solves daily
+      </div>
+    </div>
+  </div>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
