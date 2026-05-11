@@ -1,0 +1,40 @@
+{
+  "name": "calcai-pro",
+  "version": "1.0.0",
+  "description": "Smart Calculator Chrome Extension with AI - Multi-calculator simulator",
+  "main": "calculator.js",
+  "scripts": {
+    "build": "bash build.sh",
+    "build:prod": "npm run build && echo 'Production build ready in dist/'",
+    "test": "node -e \"const c = new (require('./calculator.js').CalcAIPro)(); console.log('Test module loaded');\""
+  },
+  "keywords": [
+    "calculator",
+    "chrome-extension",
+    "ai",
+    "math-solver",
+    "casio",
+    "hp",
+    "braun"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.0",
+    "terser": "^5.26.0"
+  },
+  "obfuscator": {
+    "compact": true,
+    "controlFlowFlattening": true,
+    "controlFlowFlatteningThreshold": 0.75,
+    "deadCodeInjection": true,
+    "deadCodeInjectionThreshold": 0.4,
+    "stringArray": true,
+    "stringArrayEncoding": "base64",
+    "stringArrayThreshold": 0.75,
+    "splitStrings": true,
+    "splitStringsChunkLength": 3,
+    "identifierNamesGenerator": "hexadecimal",
+    "rotateStringArray": true
+  }
+}

@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CalcAI Pro</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --calc-bg: #1c1c1e;
+      --btn-gray: #636366;
+      --btn-dark: #3a3a3c;
+      --btn-orange: #ff9f0a;
+      --calc-text: #ffffff;
+      --display-bg: #1c1c1e;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
-      background: #1c1c1e;
-      min-width: 360px;
-      overflow-x: hidden;
+      background: #000;
+      min-width: 380px;
     }
 
-    .calculator {
+    .container {
+      background: var(--calc-bg);
       padding: 16px;
-      width: 360px;
+      width: 380px;
+      border-radius: 24px;
     }
 
     .header {
@@ -30,9 +36,14 @@
       margin-bottom: 12px;
     }
 
-    .title {
-      font-size: 14px;
-      color: #8e8e93;
+    .model-select {
+      background: var(--btn-dark);
+      color: var(--calc-text);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
     }
 
     .ai-credits {
@@ -44,12 +55,19 @@
     }
 
     .ai-credits.used {
-      background: #3a3a3c;
+      background: var(--btn-dark);
       color: #8e8e93;
     }
 
+    .model-name {
+      font-size: 11px;
+      color: #8e8e93;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
     .display {
-      background: #1c1c1e;
+      background: var(--display-bg);
       padding: 16px;
       text-align: right;
       border-radius: 16px;
@@ -61,15 +79,12 @@
       font-size: 14px;
       color: #8e8e93;
       min-height: 20px;
-      overflow: hidden;
     }
 
     .display-result {
       font-size: 48px;
       font-weight: 300;
-      color: #ffffff;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--calc-text);
     }
 
     .mode-toggle {
@@ -85,31 +100,31 @@
       border: none;
       font-size: 13px;
       cursor: pointer;
-      background: #3a3a3c;
+      background: var(--btn-dark);
       color: #8e8e93;
     }
 
     .mode-btn.active {
-      background: #ff9f0a;
+      background: var(--btn-orange);
       color: #ffffff;
     }
 
-    .history-btn {
+    .history-btn, .test-btn {
       padding: 6px 14px;
       border-radius: 16px;
       border: none;
       font-size: 13px;
       cursor: pointer;
-      background: #3a3a3c;
+      background: var(--btn-dark);
       color: #8e8e93;
     }
 
-    .history-btn.active {
-      background: #ff9f0a;
+    .history-btn.active, .test-btn.active {
+      background: var(--btn-orange);
       color: #ffffff;
     }
 
-    .history-panel {
+    .history-panel, .test-panel {
       display: none;
       background: #2c2c2e;
       border-radius: 12px;
@@ -119,27 +134,36 @@
       overflow-y: auto;
     }
 
-    .history-panel.show {
+    .history-panel.show, .test-panel.show {
       display: block;
     }
 
     .history-item {
       padding: 6px 0;
-      border-bottom: 1px solid #3a3a3c;
+      border-bottom: 1px solid var(--btn-dark);
       font-size: 13px;
     }
 
-    .history-item:last-child {
-      border-bottom: none;
+    .history-item .expression { color: #636366; }
+    .history-item .result { color: var(--calc-text); font-size: 16px; }
+
+    .test-item {
+      padding: 6px 8px;
+      margin: 4px 0;
+      border-radius: 6px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
     }
 
-    .history-item .expression {
-      color: #636366;
-    }
+    .test-item.pass { background: rgba(52, 199, 89, 0.2); color: #34c759; }
+    .test-item.fail { background: rgba(255, 69, 58, 0.2); color: #ff453a; }
 
-    .history-item .result {
-      color: #ffffff;
-      font-size: 16px;
+    .test-summary {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 8px;
+      color: var(--calc-text);
     }
 
     .scientific-buttons {
@@ -166,41 +190,22 @@
       font-size: 24px;
       font-weight: 400;
       cursor: pointer;
+      background: var(--btn-gray);
+      color: var(--calc-text);
       transition: opacity 0.1s;
     }
 
-    .btn:hover {
-      opacity: 0.8;
-    }
+    .btn:hover { opacity: 0.8; }
+    .btn:active { opacity: 0.6; }
 
-    .btn:active {
-      opacity: 0.6;
-    }
+    .btn.dark { background: var(--btn-dark); }
+    .btn.orange { background: var(--btn-orange); }
+    .btn.wide { grid-column: span 2; }
 
-    .btn-gray {
-      background: #636366;
-      color: #ffffff;
-    }
-
-    .btn-dark {
-      background: #3a3a3c;
-      color: #ffffff;
-    }
-
-    .btn-orange {
-      background: #ff9f0a;
-      color: #ffffff;
-    }
-
-    .btn-wide {
-      grid-column: span 2;
-    }
-
-    /* AI Section */
     .ai-section {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid #3a3a3c;
+      border-top: 1px solid var(--btn-dark);
     }
 
     .ai-header {
@@ -212,7 +217,7 @@
 
     .ai-title {
       font-size: 14px;
-      color: #ffffff;
+      color: var(--calc-text);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -223,7 +228,6 @@
       padding: 2px 8px;
       border-radius: 8px;
       font-size: 10px;
-      color: #ffffff;
     }
 
     .ai-input-wrapper {
@@ -234,21 +238,16 @@
     .ai-input {
       flex: 1;
       background: #2c2c2e;
-      border: 1px solid #3a3a3c;
+      border: 1px solid var(--btn-dark);
       border-radius: 12px;
       padding: 10px 14px;
-      color: #ffffff;
+      color: var(--calc-text);
       font-size: 14px;
       outline: none;
     }
 
-    .ai-input:focus {
-      border-color: #667eea;
-    }
-
-    .ai-input::placeholder {
-      color: #636366;
-    }
+    .ai-input:focus { border-color: #667eea; }
+    .ai-input::placeholder { color: #636366; }
 
     .ai-btn {
       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -258,16 +257,25 @@
       color: #ffffff;
       font-size: 14px;
       cursor: pointer;
-      white-space: nowrap;
     }
 
-    .ai-btn:hover {
-      opacity: 0.9;
+    .ai-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .ai-loading {
+      display: none;
+      text-align: center;
+      color: #8e8e93;
+      font-size: 13px;
+      margin-top: 8px;
     }
 
-    .ai-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .ai-loading.show { display: block; }
+    .ai-loading::after { content: ''; animation: dots 1.5s infinite; }
+
+    @keyframes dots {
+      0%, 20% { content: '.'; }
+      40% { content: '..'; }
+      60%, 100% { content: '...'; }
     }
 
     .ai-response {
@@ -278,44 +286,12 @@
       display: none;
     }
 
-    .ai-response.show {
-      display: block;
-    }
-
+    .ai-response.show { display: block; }
     .ai-response-text {
       font-size: 13px;
-      color: #ffffff;
+      color: var(--calc-text);
       line-height: 1.5;
       white-space: pre-wrap;
-    }
-
-    .ai-loading {
-      display: none;
-      text-align: center;
-      color: #8e8e93;
-      font-size: 13px;
-    }
-
-    .ai-loading.show {
-      display: block;
-    }
-
-    .ai-loading::after {
-      content: '';
-      animation: dots 1.5s infinite;
-    }
-
-    @keyframes dots {
-      0%, 20% { content: '.'; }
-      40% { content: '..'; }
-      60%, 100% { content: '...'; }
-    }
-
-    .ai-footer {
-      margin-top: 10px;
-      font-size: 11px;
-      color: #636366;
-      text-align: center;
     }
 
     .upgrade-banner {
@@ -326,15 +302,8 @@
       margin-top: 10px;
     }
 
-    .upgrade-banner.show {
-      display: block;
-    }
-
-    .upgrade-text {
-      font-size: 13px;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
+    .upgrade-banner.show { display: block; }
+    .upgrade-text { font-size: 13px; color: #ffffff; margin-bottom: 8px; }
 
     .upgrade-btn {
       background: #ffffff;
@@ -348,41 +317,54 @@
       width: 100%;
     }
 
-    .upgrade-btn:hover {
-      background: #f0f0f0;
+    .ai-footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #636366;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div class="calculator">
+  <div class="container">
     <div class="header">
-      <span class="title">CalcAI Pro</span>
+      <select class="model-select" id="modelSelector">
+        <option value="ios">iOS Calculator</option>
+        <option value="braun">Braun ET66</option>
+        <option value="casio">Casio fx-991EX</option>
+        <option value="hp35s">HP 35s (RPN)</option>
+      </select>
       <span class="ai-credits" id="aiCredits">AI: 3 free uses</span>
     </div>
+
+    <div class="model-name" id="modelName">Apple iOS Calculator (2020)</div>
 
     <div class="mode-toggle">
       <button class="mode-btn" id="basicMode">Basic</button>
       <button class="mode-btn active" id="scientificMode">Scientific</button>
       <button class="history-btn" id="historyToggle">History</button>
+      <button class="test-btn" id="runTests">Tests</button>
     </div>
 
     <div class="history-panel" id="historyPanel">
       <div id="historyList"></div>
     </div>
 
+    <div class="test-panel" id="testResults"></div>
+
     <div class="scientific-buttons" id="scientificButtons">
-      <button class="btn btn-dark" data-action="sci" data-value="sin">sin</button>
-      <button class="btn btn-dark" data-action="sci" data-value="cos">cos</button>
-      <button class="btn btn-dark" data-action="sci" data-value="tan">tan</button>
-      <button class="btn btn-dark" data-action="digit" data-value="π">π</button>
-      <button class="btn btn-dark" data-action="sci" data-value="ln">ln</button>
-      <button class="btn btn-dark" data-action="sci" data-value="log">log</button>
-      <button class="btn btn-dark" data-action="sci" data-value="sqrt">√</button>
-      <button class="btn btn-dark" data-action="sci" data-value="sq">x²</button>
-      <button class="btn btn-dark" data-action="digit" data-value="(">(</button>
-      <button class="btn btn-dark" data-action="digit" data-value=")">)</button>
-      <button class="btn btn-dark" data-action="digit" data-value="e">e</button>
-      <button class="btn btn-dark" data-action="sci" data-value="pow">xʸ</button>
+      <button class="btn dark" data-action="sci" data-value="sin">sin</button>
+      <button class="btn dark" data-action="sci" data-value="cos">cos</button>
+      <button class="btn dark" data-action="sci" data-value="tan">tan</button>
+      <button class="btn dark" data-action="digit" data-value="π">π</button>
+      <button class="btn dark" data-action="sci" data-value="ln">ln</button>
+      <button class="btn dark" data-action="sci" data-value="log">log</button>
+      <button class="btn dark" data-action="sci" data-value="sqrt">√</button>
+      <button class="btn dark" data-action="sci" data-value="sq">x²</button>
+      <button class="btn dark" data-action="digit" data-value="(">(</button>
+      <button class="btn dark" data-action="digit" data-value=")">)</button>
+      <button class="btn dark" data-action="digit" data-value="e">e</button>
+      <button class="btn dark" data-action="sci" data-value="pow">xʸ</button>
     </div>
 
     <div class="display">
@@ -391,29 +373,29 @@
     </div>
 
     <div class="buttons">
-      <button class="btn btn-gray" data-action="clear">AC</button>
-      <button class="btn btn-gray" data-action="toggle-sign">±</button>
-      <button class="btn btn-gray" data-action="percent">%</button>
-      <button class="btn btn-orange" data-action="operator" data-value="÷">÷</button>
+      <button class="btn" data-action="clear">AC</button>
+      <button class="btn" data-action="toggle-sign">±</button>
+      <button class="btn" data-action="percent">%</button>
+      <button class="btn orange" data-action="operator" data-value="÷">÷</button>
 
-      <button class="btn btn-dark" data-action="digit" data-value="7">7</button>
-      <button class="btn btn-dark" data-action="digit" data-value="8">8</button>
-      <button class="btn btn-dark" data-action="digit" data-value="9">9</button>
-      <button class="btn btn-orange" data-action="operator" data-value="×">×</button>
+      <button class="btn dark" data-action="digit" data-value="7">7</button>
+      <button class="btn dark" data-action="digit" data-value="8">8</button>
+      <button class="btn dark" data-action="digit" data-value="9">9</button>
+      <button class="btn orange" data-action="operator" data-value="×">×</button>
 
-      <button class="btn btn-dark" data-action="digit" data-value="4">4</button>
-      <button class="btn btn-dark" data-action="digit" data-value="5">5</button>
-      <button class="btn btn-dark" data-action="digit" data-value="6">6</button>
-      <button class="btn btn-orange" data-action="operator" data-value="-">−</button>
+      <button class="btn dark" data-action="digit" data-value="4">4</button>
+      <button class="btn dark" data-action="digit" data-value="5">5</button>
+      <button class="btn dark" data-action="digit" data-value="6">6</button>
+      <button class="btn orange" data-action="operator" data-value="-">−</button>
 
-      <button class="btn btn-dark" data-action="digit" data-value="1">1</button>
-      <button class="btn btn-dark" data-action="digit" data-value="2">2</button>
-      <button class="btn btn-dark" data-action="digit" data-value="3">3</button>
-      <button class="btn btn-orange" data-action="operator" data-value="+">+</button>
+      <button class="btn dark" data-action="digit" data-value="1">1</button>
+      <button class="btn dark" data-action="digit" data-value="2">2</button>
+      <button class="btn dark" data-action="digit" data-value="3">3</button>
+      <button class="btn orange" data-action="operator" data-value="+">+</button>
 
-      <button class="btn btn-dark btn-wide" data-action="digit" data-value="0">0</button>
-      <button class="btn btn-dark" data-action="decimal">.</button>
-      <button class="btn btn-orange" data-action="equals">=</button>
+      <button class="btn dark wide" data-action="digit" data-value="0">0</button>
+      <button class="btn dark" data-action="decimal">.</button>
+      <button class="btn orange" data-action="equals">=</button>
     </div>
 
     <div class="ai-section">
@@ -435,13 +417,11 @@
       </div>
 
       <div class="upgrade-banner" id="upgradeBanner">
-        <div class="upgrade-text">You've used all free AI solves! Upgrade to Pro for unlimited access.</div>
+        <div class="upgrade-text">You've used all free AI solves! Upgrade to Pro for unlimited.</div>
         <button class="upgrade-btn" id="upgradeBtn">Upgrade to Pro - $2.99/month</button>
       </div>
 
-      <div class="ai-footer">
-        Powered by AI • 3 free solves daily
-      </div>
+      <div class="ai-footer">Powered by AI • 3 free solves daily</div>
     </div>
   </div>
 
