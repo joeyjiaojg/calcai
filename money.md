@@ -7,6 +7,8 @@
 ```
 money/
 ├── chrome-extension/   # Chrome 插件开发
+├── ios-apps/            # iOS App 开发（计算器等）
+├── games/              # 独立游戏开发
 ├── ai-apps/            # AI 应用开发
 ├── api-services/       # API 服务开发
 ├── bug-hunting/        # 漏洞挖掘与 Bug Bounty
@@ -108,6 +110,35 @@ money/
 
 ---
 
+## 各方向研究摘要
+
+### 1. Chrome Extension（浏览器插件）
+- **热门类别：** SEO工具、购物优惠券、开发者工具、AI工具
+- **最赚钱：** SEO/营销 $10K-50K/月，购物联盟 $10K-100K+/月
+- **独立成功：** Gmass $130K/月，CSS Scan $100K+
+- **定价：** $5-15/月订阅 或 一次性 $30-70
+- **研究文档：** `chrome-extension/extension-research.md`
+
+### 2. iOS App（计算器等工具）
+- **热门：** Calculator₊ 2亿下载，$5.99/月订阅
+- **模式：** Freemium + 订阅 或 买断 $9.99
+- **机会点：** 光标控制、Widget、震觉反馈、财务计算
+- **技术：** Flutter 或 SwiftUI
+- **研究文档：** `ios-apps/ios-calc-research.md`
+
+### 3. Games（独立游戏）
+- **主流：** Hybrid Casual（混合休闲）
+- **头部：** Royal Match $117M/月，Monopoly Go! $103M/月
+- **独立机会：** Pixel Flow $550K/天，颜色排序类
+- **技术：** Unity / Godot / Flutter
+- **研究文档：** `games/game-research.md`
+
+### 4-7. 其他方向
+- **AI Apps：** AI写作助手、图像生成，月收入 $5K-25K
+- **API Services：** 短链接、文件转换，靠量取胜
+- **Bug Hunting：** 漏洞赏金，HVV期间奖金高
+- **SaaS Tools：** 按订阅收费，需要持续更新
+
 ## 策略建议
 
 1. **并行推进** - 同时开多个方向，哪个有正反馈就重点投入
@@ -120,5 +151,7 @@ money/
 ## 当前状态
 
 - [x] 创建目录结构
+- [x] 各方向市场调研文档
 - [ ] 确定各方向具体项目
-- [ ] 优先从 Chrome Extension 开始
+- [ ] 优先从 Chrome Extension 或 iOS 计算器开始
+
