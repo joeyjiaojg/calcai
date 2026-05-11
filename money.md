@@ -21,17 +21,25 @@ money/
 ---
 
 ## 1. Chrome Extension（当前方向）
-**路径：** `chrome-extension/`
+**路径：** `chrome-extension/calcpro/`
 
-**内容：**
-- 浏览器插件开发
-- 发布到 Chrome Web Store 收费
-- 典型变现方式：付费高级功能、广告、订阅
+**CalcAI Pro 功能：**
+- 多计算器模拟（iOS、Braun、Casio、HP）
+- AI 数学求解器（OpenCode/Groq 免费 API）
+- 财务计算器（贷款、复利）
+- 单位转换（长度、重量、温度、进制）
+- 日期计算器
+- GitHub Issues 反馈系统
 
-**起步任务：**
-- [ ] 确定插件方向（广告拦截、效率工具、内容增强...）
-- [ ] 阅读 Chrome Extension 开发文档
-- [ ] 开发 MVP 并上架商店
+**变现计划：**
+- 免费版：3次AI/天
+- Pro 月订阅：$2.99/月
+- Pro 年订阅：$19.99/年
+
+**状态：**
+- [x] MVP 完成
+- [ ] GitHub 仓库初始化
+- [ ] Chrome Web Store 上架
 
 ---
 
