@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Calc Pro - iOS Style Calculator",
+  "version": "1.0.0",
+  "description": "A beautiful iOS-style calculator with history, scientific mode, and cursor control",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "48": "icon.png",
+    "96": "icon.png"
+  }
+}
